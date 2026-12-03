@@ -74,7 +74,7 @@ const FORMS = {
   'peru-gravada': { campos: CAMPOS_LIVE, soComAgendamento: true },
   'china-gravada': { campos: CAMPOS_LIVE, soComAgendamento: true },
   // Botão de oferta das lives no Hotwebinar (03/12/2026): cópias dos formulários
-  // de live com origem própria (LIVE_HOTWEBINAR) para quem aplica dentro da sala
+  // de live com origem própria por destino ("[X] - Live Hotwebinar") para quem aplica na sala
   // ou no pós-live. Mesma regra de duas fases dos originais.
   'japao-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
   'china-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
@@ -82,6 +82,10 @@ const FORMS = {
   'pacote-japao-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
   'islandia-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
   'peru-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
+  'amalfitana-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
+  'egito-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
+  'turquia-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
+  'pacote-peru-hw': { campos: CAMPOS_LIVE, soComAgendamento: true },
   live:{ campos: CAMPOS_LIVE },
   exemplo: { campos: CAMPOS_LIVE },
 }
