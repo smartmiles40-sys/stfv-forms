@@ -7,6 +7,8 @@
 //  responde normalmente e todo `crm.*` volta insufficient_scope — falha que não
 //  aparece em teste superficial. Use verificarBitrix() antes de confiar.
 
+import { garantirFonte } from './_fonte-live.mjs'
+
 /** Primeira coluna REAL do funil comercial. Os IDs padrao foram reaproveitados
  *  fora de ordem neste portal: C25:NEW e "Ajuste", NAO "Novo lead". Errar aqui
  *  joga o lead numa coluna que ninguem olha — sem erro nenhum. */
@@ -380,7 +382,9 @@ export async function criarLead(base, lead, opcoes = {}) {
   // (LIVE_ITALIA, 24 = [Tailandia] - Trafego, 46 = [Amazonia] - Organico...),
   // e o dashboard comercial agrupa por eles. Mandar o generico 'WEB' nao da
   // erro: o lead entra e some no meio de "Site", sem dar pra medir a live.
-  const sourceId = opcoes.sourceId || 'WEB'
+  // Código LIVE_* que ainda não está na lista de Origens se cadastra aqui, no
+  // primeiro lead — senão o card nasceria sem origem. Ver _fonte-live.mjs.
+  const sourceId = await garantirFonte(chamar, base, opcoes.sourceId || 'WEB', lead.fonte)
 
   const nome = String(lead.nome || '').trim()
 
@@ -600,7 +604,9 @@ export const FUNIL_LIVES = {
  * lives diferentes dao cards diferentes, um por live.
  */
 export async function registrarNaColunaLives(base, lead, { sourceId, origem } = {}) {
-  const fonte = sourceId || 'WEB'
+  // Garante a origem antes do card: os códigos das lives e dos hotwebinars são
+  // inventados no nosso código e podem não estar na lista de Origens do portal.
+  const fonte = await garantirFonte(chamar, base, sourceId || 'WEB', lead.fonte)
   const nome = String(lead.nome || '').trim()
 
   const jaExiste = await contatoExistente(base, lead)
